@@ -3,15 +3,11 @@ import SwiftUI
 struct HeaderUsuario: View {
     var body: some View {
         HStack(alignment: .top) {
-            Image(systemName: "person.circle.fill")
-                .resizable()
-                .frame(width: 60, height: 60)
-                .foregroundStyle(.gray)
-                .clipShape(Circle())
+            AvatarPublicacion(tamaño: .grande)
             
             Spacer()
             
-            Text("Siguiendo")
+            Text("Seguir +")
                 .font(.subheadline)
                 .fontWeight(.bold)
                 .foregroundStyle(.white)
