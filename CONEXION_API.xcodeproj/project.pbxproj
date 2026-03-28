@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXFileReference section */
-		85386AB22F71771700042E06 /* CONEXION_API.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; name = CONEXION_API.app; path = "/Users/marcodominguez/Documents/DEV.nosync/UACJ/DESARROLLO_IOS/PROYECTO_6/CONEXION_API/build/Debug-iphoneos/CONEXION_API.app"; sourceTree = "<absolute>"; };
+		85EEC8FE2F77737E00B71899 /* CONEXION_API.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; name = CONEXION_API.app; path = "/Users/marcodominguez/Documents/DEV.nosync/UACJ/DESARROLLO_IOS/PROYECTO_6/CONEXION_API/build/Debug-iphoneos/CONEXION_API.app"; sourceTree = "<absolute>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -58,7 +58,7 @@
 			packageProductDependencies = (
 			);
 			productName = CONEXION_API;
-			productReference = 85386AB22F71771700042E06 /* CONEXION_API.app */;
+			productReference = 85EEC8FE2F77737E00B71899 /* CONEXION_API.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
