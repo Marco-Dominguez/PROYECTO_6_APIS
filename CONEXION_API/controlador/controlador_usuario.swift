@@ -12,26 +12,20 @@ class ControladorUsuario{
     var usuario: Usuario? = nil
     
     func descargar_usuario(id: Int){
+        if estado != .esperando { return }
+        
         estado = .descargando
         
         Task{
-            try await Task.sleep(for: .seconds(5))
+            try await esperar_descarga()
             
-            await _descargar_usuario(id: id)
+            if let usuario_descargado: Usuario = await descargar(ruta: "users/\(id)") {
+                usuario = usuario_descargado
+                estado = .esperando
+            } else {
+                estado = .error_en_la_descarga
+            }
         }
     }
-    
-    private func _descargar_usuario(id: Int) async {
-        let url_del_usuario: String = "\(url_base)/users/\(id)"
-        
-        if let usuario_descargado: Usuario = await ServicioAPI.descargar_informacion(desde: url_del_usuario) {
-            usuario = usuario_descargado
-            estado = .esperando
-        }
-        else {
-            estado = .error_en_la_descarga 
-        }
-    }
-    
 }
 

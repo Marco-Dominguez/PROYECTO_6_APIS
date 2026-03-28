@@ -2,121 +2,72 @@ import SwiftUI
 
 @Observable
 class ControladorGeneral{
-    public var estado: EstadosControladorGeneral
-    
+    public var estado: EstadosControladorGeneral = .en_espera
     public var publicaciones: [Publicacion] = []
-    
     public var publicacion: Publicacion? = nil
     
-    init(){
-        estado = .en_espera
+    private func ejecutar_descarga(estado_carga: EstadosControladorGeneral, accion: @escaping () async -> Void) {
+        if estado != .en_espera { return }
         
-        // descargar_publicaciones() /// Esto ya esta viejo, hay que borrarlo en el futuro
+        estado = estado_carga
+        
+        Task {
+            try await esperar_descarga()
+            await accion()
+            estado = .en_espera
+        }
     }
     
-    func descargar_publicacion(id: Int){
-        if(estado != .en_espera){
-            return
-        }
-        
+    func descargar_publicacion(id: Int) {
         self.publicacion = nil
         
-        estado = .descargando_publicacion
-        
-        Task{
-            try await Task.sleep(for: .seconds(5))
-            await _descargar_publicacion(id: String(id))
-            await _descargar_comentarios_de_publicacion(id: String(id))
-            await _descargar_usuario(id: self.publicacion?.userId ?? -1)
-            
-            estado = .en_espera
+        ejecutar_descarga(estado_carga: .descargando_publicacion) {
+            await self._descargar_publicacion(id: String(id))
+            await self._descargar_comentarios_de_publicacion(id: String(id))
+            await self._descargar_usuario(id: self.publicacion?.userId ?? -1)
         }
     }
     
-    func descargar_usuario(id: Int){
-        if(estado != .en_espera){
-            return
+    func descargar_usuario(id: Int) {
+        ejecutar_descarga(estado_carga: .descargando_publicacion) {
+            await self._descargar_usuario(id: id)
         }
-        
-        estado = .descargando_publicacion
-        
-        Task{
-            try await Task.sleep(for: .seconds(3))
-            await _descargar_usuario(id: id)
-            
-            estado = .en_espera
+    }
+    
+    func descargar_publicaciones() {
+        ejecutar_descarga(estado_carga: .descargando_publicaciones) {
+            await self._descargar_publicaciones()
         }
-
     }
     
     private func _descargar_publicacion(id: String) async {
-        let url = "\(url_base)/posts/\(id)"
-        
-        let publicacion: Publicacion? = await ServicioAPI.descargar_informacion(desde: url)
-        // print(respuesta)
-        if let publicacion = publicacion {
+        if let publicacion: Publicacion = await descargar(ruta: "posts/\(id)") {
             self.publicacion = publicacion
-            print("\(publicacion)")
-        }
-        else {
+        } else {
             estado = .error_en_descarga
         }
     }
     
     private func _descargar_comentarios_de_publicacion(id: String) async {
-        let url = "\(url_base)/posts/\(id)/comments"
-        
-        let comentarios: [Comentario]? = await ServicioAPI.descargar_informacion(desde: url)
-        
-        if let comentarios = comentarios {
+        if let comentarios: [Comentario] = await descargar(ruta: "posts/\(id)/comments") {
             self.publicacion?.comentarios = comentarios
-            
-        }
-        else {
+        } else {
             estado = .error_en_descarga
         }
     }
     
     private func _descargar_usuario(id: Int) async {
-        let url = "\(url_base)/users/\(id)"
-        
-        let dinosaurio: Usuario? =  await ServicioAPI.descargar_informacion(desde: url)
-        
-        if let dinosaurio = dinosaurio{
-            self.publicacion?.usuario = dinosaurio
-        }
-        
-        else {
+        if let usuario: Usuario = await descargar(ruta: "users/\(id)") {
+            self.publicacion?.usuario = usuario
+        } else {
             estado = .error_en_descarga
-        }
-        
-    }
-    
-    func descargar_publicaciones(){
-        if(estado != .en_espera){
-            return
-        }
-        
-        estado = .descargando_publicaciones
-        
-        Task{
-            try await Task.sleep(for: .seconds(5))
-            await _descargar_publicaciones()
-            
-            estado = .en_espera
         }
     }
     
     private func _descargar_publicaciones() async {
-        let url = url_base + "/posts"
-        
-        let respuesta: [Publicacion]? = await ServicioAPI.descargar_informacion(desde: url)
-        // print(respuesta)
-        if let respuesta = respuesta {
+        if let respuesta: [Publicacion] = await descargar(ruta: "posts") {
             publicaciones = respuesta
-            estado = .en_espera
-        }
-        else {
+        } else {
             estado = .error_en_descarga
         }
     }
