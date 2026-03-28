@@ -29,6 +29,8 @@ struct PantallaPublicacion: View {
             
             }
         }
+        .background(.black)
+        .preferredColorScheme(.dark)
         .onAppear{
             controlador.descargar_publicacion(id: id)
         }
@@ -38,4 +40,5 @@ struct PantallaPublicacion: View {
 #Preview {
     PantallaPublicacion(id: 2)
         .environment(ControladorGeneral())
+        .preferredColorScheme(.dark)
 }

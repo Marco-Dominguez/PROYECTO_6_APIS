@@ -17,14 +17,17 @@ struct PantallaUsuario: View {
                     
                 case .esperando:
                     if let usuario = gestor_usuario.usuario{
-                        Text("Usuario: \(usuario.name) ")
+                        MiniVistaUsuario(usuario: usuario)
                     }
                     else {
                         Text("Error 404")
                     }
             }
             
-        }.onAppear{
+        }
+        .background(.black)
+        .preferredColorScheme(.dark)
+        .onAppear{
             gestor_usuario.descargar_usuario(id: id)
         }
     }
@@ -32,4 +35,5 @@ struct PantallaUsuario: View {
 
 #Preview {
     PantallaUsuario(id: 5)
+        .preferredColorScheme(.dark)
 }

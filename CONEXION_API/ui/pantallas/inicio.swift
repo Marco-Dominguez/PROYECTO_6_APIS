@@ -12,18 +12,37 @@ struct Inicio: View {
                     
                 case .en_espera:
                     ScrollView{
-                        ForEach(controlador.publicaciones){ publicacion in
-                            NavigationLink{
-                                PantallaPublicacion(id: publicacion.id)
-                            } label: {
-                                Text(publicacion.title)
+                        LazyVStack(alignment: .leading, spacing: 0){
+                            ForEach(controlador.publicaciones){ publicacion in
+                                NavigationLink{
+                                    PantallaPublicacion(id: publicacion.id)
+                                } label: {
+                                    HStack(spacing: 10){
+                                        AvatarPublicacion()
+                                        
+                                        VStack(alignment: .leading, spacing: 4){
+                                            NombreTiempoPublicacion(username: "user_\(publicacion.userId)")
+                                            
+                                            Text(publicacion.title)
+                                                .font(.subheadline)
+                                                .foregroundStyle(.white)
+                                                .multilineTextAlignment(.leading)
+                                                .lineLimit(2)
+                                            
+                                            AccionesPublicacion(cantidadComentarios: 0)
+                                        }
+                                        
+                                        Spacer()
+                                        
+                                        BotonOpciones()
+                                    }
+                                    .padding(.horizontal)
+                                    .padding(.vertical, 12)
+                                }
+                                
+                                Divider()
+                                    .background(.gray.opacity(0.3))
                             }
-                            /*.simultaneousGesture(TapGesture().onEnded {
-                                controlador.publicacion = nil
-                                controlador.descargar_publicacion(id: publicacion.id)
-                            }
-                            )*/
-                            
                         }
                     }
                     
@@ -35,6 +54,8 @@ struct Inicio: View {
                     Text("ERROR: Asegurate de tener wifi!!!")
             }
         }
+        .background(.black)
+        .preferredColorScheme(.dark)
         .onAppear{
             controlador.descargar_publicaciones()
         }
@@ -45,4 +66,5 @@ struct Inicio: View {
 #Preview {
     Inicio()
         .environment(ControladorGeneral())
+        .preferredColorScheme(.dark)
 }
