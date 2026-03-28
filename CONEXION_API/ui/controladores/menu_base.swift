@@ -17,9 +17,8 @@ struct MenuBase: View {
             
             
             Tab("Configuración", systemImage: "gearshape") {
-                Text("Tambien una de configuracion")
+                PantallaConfiguracion()
             }
-            .badge("!")
         }
     }
 }

@@ -10,11 +10,15 @@ import SwiftUI
 @main
 struct conexion_apiApp: App {
     @State var controlador_general = ControladorGeneral()
+    @State var controlador_configuracion = ControladorConfiguracion()
     
     var body: some Scene {
         WindowGroup {
             MenuBase()
                 .environment(controlador_general)
+                .environment(controlador_configuracion)
+                .preferredColorScheme(controlador_configuracion.modoTema.colorScheme)
+                .dynamicTypeSize(controlador_configuracion.tamañoTexto.escala)
         }
     }
 }
@@ -22,5 +26,7 @@ struct conexion_apiApp: App {
 #Preview{
     MenuBase()
         .environment(ControladorGeneral())
+        .environment(ControladorConfiguracion())
+        .preferredColorScheme(.dark)
 }
 
