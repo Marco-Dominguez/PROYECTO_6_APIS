@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXFileReference section */
-		85386AB22F71771700042E06 /* CONEXION_API.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CONEXION_API.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		85386AB22F71771700042E06 /* CONEXION_API.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; name = CONEXION_API.app; path = "/Users/marcodominguez/Documents/DEV.nosync/UACJ/DESARROLLO_IOS/PROYECTO_6/CONEXION_API/build/Debug-iphoneos/CONEXION_API.app"; sourceTree = "<absolute>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -33,16 +33,7 @@
 			isa = PBXGroup;
 			children = (
 				85386AB42F71771700042E06 /* CONEXION_API */,
-				85386AB32F71771700042E06 /* Products */,
 			);
-			sourceTree = "<group>";
-		};
-		85386AB32F71771700042E06 /* Products */ = {
-			isa = PBXGroup;
-			children = (
-				85386AB22F71771700042E06 /* CONEXION_API.app */,
-			);
-			name = Products;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -95,7 +86,7 @@
 			mainGroup = 85386AA92F71771700042E06;
 			minimizedProjectReferenceProxies = 1;
 			preferredProjectObjectVersion = 77;
-			productRefGroup = 85386AB32F71771700042E06 /* Products */;
+			productRefGroup = 85386AA92F71771700042E06;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
