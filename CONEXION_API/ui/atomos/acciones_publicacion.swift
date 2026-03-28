@@ -15,23 +15,23 @@ struct AccionesPublicacion: View {
                         .foregroundStyle(meGusta ? .red : .white)
                     Text("\(cantidadComentarios)")
                         .font(.subheadline)
-                        .foregroundStyle(.white)
+                        .foregroundStyle(.primary)
                 }
             }
             
             HStack(spacing: 4){
                 Image(systemName: "bubble.right")
-                    .foregroundStyle(.white)
+                    .foregroundStyle(.primary)
                 Text("\(cantidadComentarios)")
                     .font(.subheadline)
-                    .foregroundStyle(.white)
+                    .foregroundStyle(.primary)
             }
             
             Image(systemName: "arrow.2.squarepath")
-                .foregroundStyle(.white)
+                .foregroundStyle(.primary)
             
             Image(systemName: "paperplane")
-                .foregroundStyle(.white)
+                .foregroundStyle(.primary)
             
             Spacer()
         }

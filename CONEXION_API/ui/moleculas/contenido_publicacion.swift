@@ -25,7 +25,7 @@ struct VistaContenidoPublicacion: View {
         // cuerpo
         Text(publicacion.body)
             .font(.subheadline)
-            .foregroundStyle(.white)
+            .foregroundStyle(.primary)
             .multilineTextAlignment(.leading)
         
         // acciones

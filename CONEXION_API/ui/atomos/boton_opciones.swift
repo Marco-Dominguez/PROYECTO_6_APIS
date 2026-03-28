@@ -4,7 +4,7 @@ struct BotonOpciones: View {
     var body: some View {
         Button{} label: {
             Image(systemName: "ellipsis")
-                .foregroundStyle(.white)
+                .foregroundStyle(.primary)
         }
     }
 }

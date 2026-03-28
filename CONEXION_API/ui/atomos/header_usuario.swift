@@ -10,7 +10,7 @@ struct HeaderUsuario: View {
             Text("Seguir +")
                 .font(.subheadline)
                 .fontWeight(.bold)
-                .foregroundStyle(.white)
+                .foregroundStyle(.primary)
                 .padding(.horizontal, 16)
                 .padding(.vertical, 8)
                 .overlay(

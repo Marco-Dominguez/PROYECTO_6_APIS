@@ -12,7 +12,7 @@ struct MiniVistaUsuario: View {
             // catchphrase de la compañia
             Text(usuario.company.catchPhrase)
                 .font(.subheadline)
-                .foregroundStyle(.white)
+                .foregroundStyle(.primary)
             
             // website
             Text(usuario.website)
@@ -22,7 +22,7 @@ struct MiniVistaUsuario: View {
             // email
             Text("Business: \(usuario.email)")
                 .font(.subheadline)
-                .foregroundStyle(.white)
+                .foregroundStyle(.primary)
             
             ContadoresUsuario()
             

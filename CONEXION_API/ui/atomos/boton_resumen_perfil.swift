@@ -11,7 +11,7 @@ struct BotonResumenPerfil: View {
                 Spacer()
             }
             .font(.subheadline)
-            .foregroundStyle(.white)
+            .foregroundStyle(.primary)
             .padding(.vertical, 10)
             .overlay(
                 RoundedRectangle(cornerRadius: 20)

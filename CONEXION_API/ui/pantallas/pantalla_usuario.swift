@@ -24,8 +24,6 @@ struct PantallaUsuario: View {
             }
             
         }
-        .background(.black)
-        .preferredColorScheme(.dark)
         .onAppear{
             gestor_usuario.descargar_usuario(id: id)
         }

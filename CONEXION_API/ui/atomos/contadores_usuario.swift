@@ -6,7 +6,7 @@ struct ContadoresUsuario: View {
             HStack(spacing: 4) {
                 Text("560")
                     .fontWeight(.bold)
-                    .foregroundStyle(.white)
+                    .foregroundStyle(.primary)
                 Text("Siguiendo")
                     .foregroundStyle(.gray)
             }
@@ -14,7 +14,7 @@ struct ContadoresUsuario: View {
             HStack(spacing: 4) {
                 Text("155,8 mil")
                     .fontWeight(.bold)
-                    .foregroundStyle(.white)
+                    .foregroundStyle(.primary)
                 Text("Seguidores")
                     .foregroundStyle(.gray)
             }

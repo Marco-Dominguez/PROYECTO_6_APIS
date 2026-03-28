@@ -17,7 +17,7 @@ struct VistaComentario: View {
                         Text(comentario.name)
                             .font(.subheadline)
                             .fontWeight(.bold)
-                            .foregroundStyle(.white)
+                            .foregroundStyle(.primary)
                             .lineLimit(1)
                         
                         Text("@\(comentario.email)")
@@ -36,7 +36,7 @@ struct VistaComentario: View {
                 // cuerpo
                 Text(comentario.body)
                     .font(.subheadline)
-                    .foregroundStyle(.white)
+                    .foregroundStyle(.primary)
                     .multilineTextAlignment(.leading)
                 
                 // acciones

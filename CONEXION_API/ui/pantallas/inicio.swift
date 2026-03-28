@@ -25,7 +25,6 @@ struct Inicio: View {
                                             
                                             Text(publicacion.title)
                                                 .font(.subheadline)
-                                                .foregroundStyle(.white)
                                                 .multilineTextAlignment(.leading)
                                                 .lineLimit(2)
                                             
@@ -39,6 +38,7 @@ struct Inicio: View {
                                     .padding(.horizontal)
                                     .padding(.vertical, 12)
                                 }
+                                .buttonStyle(.plain)
                                 
                                 Divider()
                                     .background(.gray.opacity(0.3))
@@ -53,8 +53,6 @@ struct Inicio: View {
                     Text("ERROR: Asegurate de tener wifi!!!")
             }
         }
-        .background(.black)
-        .preferredColorScheme(.dark)
         .onAppear{
             controlador.descargar_publicaciones()
         }

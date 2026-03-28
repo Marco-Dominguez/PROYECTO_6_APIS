@@ -8,7 +8,7 @@ struct NombreTiempoPublicacion: View {
             Text(username)
                 .font(.subheadline)
                 .fontWeight(.bold)
-                .foregroundStyle(.white)
+                .foregroundStyle(.primary)
             
             Text("20 h")
                 .font(.subheadline)

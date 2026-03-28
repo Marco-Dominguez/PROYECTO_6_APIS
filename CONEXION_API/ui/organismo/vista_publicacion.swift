@@ -20,7 +20,6 @@ struct VistaPublicacion: View{
         }
         .padding(.horizontal)
         .padding(.vertical, 10)
-        .background(.black)
     }
 }
 

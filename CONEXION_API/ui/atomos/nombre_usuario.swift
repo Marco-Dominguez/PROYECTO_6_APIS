@@ -9,7 +9,7 @@ struct NombreUsuario: View {
             Text(name)
                 .font(.title3)
                 .fontWeight(.bold)
-                .foregroundStyle(.white)
+                .foregroundStyle(.primary)
             
             Text("@\(username)")
                 .font(.subheadline)
