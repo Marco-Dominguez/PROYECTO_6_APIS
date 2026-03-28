@@ -15,6 +15,7 @@ struct VistaContenidoPublicacion: View {
                         NombreTiempoPublicacion(username: usuario.username)
                     }
                 }
+                .buttonStyle(.plain)
             }
             
             Spacer()

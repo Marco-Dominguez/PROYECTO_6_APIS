@@ -6,6 +6,7 @@ struct BotonOpciones: View {
             Image(systemName: "ellipsis")
                 .foregroundStyle(.primary)
         }
+        .buttonStyle(.plain)
     }
 }
 

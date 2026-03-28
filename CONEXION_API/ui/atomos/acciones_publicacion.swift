@@ -12,12 +12,13 @@ struct AccionesPublicacion: View {
             } label: {
                 HStack(spacing: 4){
                     Image(systemName: meGusta ? "heart.fill" : "heart")
-                        .foregroundStyle(meGusta ? .red : .white)
+                        .foregroundStyle(meGusta ? .red : .primary)
                     Text("\(cantidadComentarios)")
                         .font(.subheadline)
                         .foregroundStyle(.primary)
                 }
             }
+            .buttonStyle(.plain)
             
             HStack(spacing: 4){
                 Image(systemName: "bubble.right")
