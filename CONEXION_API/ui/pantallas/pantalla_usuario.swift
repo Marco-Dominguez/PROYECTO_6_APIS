@@ -9,8 +9,7 @@ struct PantallaUsuario: View {
         VStack{
             switch(gestor_usuario.estado){
                 case .descargando:
-                    Image(systemName: "arrow.down.circle.fill")
-                        .symbolEffect(.breathe)
+                    IndicadorCarga()
                     
                 case .error_en_la_descarga:
                     Text("Hay un problema en alguna parte")

@@ -8,7 +8,7 @@ struct Inicio: View {
         NavigationStack{
             switch(controlador.estado){
                 case .descargando_publicaciones:
-                    Text("CArgando, por favor espera")
+                    IndicadorCarga()
                     
                 case .en_espera:
                     ScrollView{
@@ -48,8 +48,7 @@ struct Inicio: View {
                     
                     
                 case .descargando_publicacion:
-                    Image(systemName: "arrowshape.down.circle")
-                        .symbolEffect(.pulse)
+                    IndicadorCarga()
                 case .error_en_descarga:
                     Text("ERROR: Asegurate de tener wifi!!!")
             }

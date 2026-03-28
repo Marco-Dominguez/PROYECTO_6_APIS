@@ -9,8 +9,7 @@ struct PantallaPublicacion: View {
         VStack{
             switch(controlador.estado){
                     case .descargando_publicacion:
-                        Image(systemName: "arrowshape.down.circle")
-                            .symbolEffect(.bounce.down, options: .repeat(3))
+                        IndicadorCarga()
                         
                     case .en_espera:
                         if let publicacion = controlador.publicacion{
