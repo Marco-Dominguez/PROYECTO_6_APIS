@@ -30,32 +30,25 @@ enum TamañoTexto: String, CaseIterable {
 
 @Observable
 class ControladorConfiguracion {
+    private let defaults = UserDefaults.standard
+    
     // apariencia
     var modoTema: ModoTema {
-        get { ModoTema(rawValue: temaGuardado) ?? .oscuro }
-        set { temaGuardado = newValue.rawValue }
+        didSet { defaults.set(modoTema.rawValue, forKey: "modo_tema") }
     }
     
     var tamañoTexto: TamañoTexto {
-        get { TamañoTexto(rawValue: tamañoGuardado) ?? .mediano }
-        set { tamañoGuardado = newValue.rawValue }
+        didSet { defaults.set(tamañoTexto.rawValue, forKey: "tamaño_texto") }
     }
     
     // descargas
     var tiempoEsperaMinimo: Int {
-        get { minimoGuardado }
-        set { minimoGuardado = newValue }
+        didSet { defaults.set(tiempoEsperaMinimo, forKey: "tiempo_espera_minimo") }
     }
     
     var tiempoEsperaMaximo: Int {
-        get { maximoGuardado }
-        set { maximoGuardado = newValue }
+        didSet { defaults.set(tiempoEsperaMaximo, forKey: "tiempo_espera_maximo") }
     }
-    
-    @ObservationIgnored @AppStorage("modo_tema") private var temaGuardado: String = ModoTema.oscuro.rawValue
-    @ObservationIgnored @AppStorage("tamaño_texto") private var tamañoGuardado: String = TamañoTexto.mediano.rawValue
-    @ObservationIgnored @AppStorage("tiempo_espera_minimo") private var minimoGuardado: Int = 1
-    @ObservationIgnored @AppStorage("tiempo_espera_maximo") private var maximoGuardado: Int = 3
     
     var versionApp: String {
         Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0"
@@ -63,5 +56,13 @@ class ControladorConfiguracion {
     
     var buildApp: String {
         Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "1"
+    }
+    
+    init() {
+        let defaults = UserDefaults.standard
+        self.modoTema = ModoTema(rawValue: defaults.string(forKey: "modo_tema") ?? "") ?? .oscuro
+        self.tamañoTexto = TamañoTexto(rawValue: defaults.string(forKey: "tamaño_texto") ?? "") ?? .mediano
+        self.tiempoEsperaMinimo = defaults.object(forKey: "tiempo_espera_minimo") as? Int ?? 1
+        self.tiempoEsperaMaximo = defaults.object(forKey: "tiempo_espera_maximo") as? Int ?? 3
     }
 }
