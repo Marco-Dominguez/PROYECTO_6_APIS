@@ -8,10 +8,7 @@ struct VistaComentario: View {
     var body: some View {
         HStack(alignment: .top, spacing: 10) {
             // avatar
-            Image(systemName: "person.circle.fill")
-                .resizable()
-                .frame(width: 36, height: 36)
-                .foregroundStyle(.gray)
+            AvatarPublicacion()
             
             VStack(alignment: .leading, spacing: 6) {
                 // nombre, email y opciones
@@ -43,42 +40,7 @@ struct VistaComentario: View {
                     .multilineTextAlignment(.leading)
                 
                 // acciones
-                HStack {
-                    Image(systemName: "bubble.right")
-                    
-                    Spacer()
-                    
-                    Image(systemName: "arrow.2.squarepath")
-                    
-                    Spacer()
-                    
-                    Button {
-                        meGusta.toggle()
-                    } label: {
-                        HStack(spacing: 4) {
-                            Image(systemName: meGusta ? "heart.fill" : "heart")
-                                .foregroundStyle(meGusta ? .red : .gray)
-                            Text("2")
-                        }
-                    }
-                    
-                    Spacer()
-                    
-                    HStack(spacing: 4) {
-                        Image(systemName: "chart.bar")
-                        Text("0")
-                    }
-                    
-                    Spacer()
-                    
-                    HStack(spacing: 12) {
-                        Image(systemName: "bookmark")
-                        Image(systemName: "square.and.arrow.up")
-                    }
-                }
-                .font(.caption)
-                .foregroundStyle(.gray)
-                .padding(.top, 4)
+                AccionesPublicacion(cantidadComentarios: 0)
             }
         }
         .padding(.vertical, 8)
